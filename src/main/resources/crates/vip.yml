@@ -1,0 +1,82 @@
+# ============================================================
+#  VIP KASA  (ItemsAdder / Nexo / Oraxen ornegi)
+#  ItemsAdder yoksa bu kasadaki ozel esyalar normal esyaya doner.
+# ============================================================
+
+id: "vip"
+display-name: "&d&lVIP Kasa"
+enabled: true
+block-material: "ENDER_CHEST"
+animation: "yavas-donme"
+permission: ""
+money-cost: 5000.0
+cooldown-seconds: 5
+required-keys: 1
+
+key:
+  type: "fiziksel"
+  display-name: "&dVIP Anahtar"
+  material: "TRIPWIRE_HOOK"
+  lore:
+    - "&7VIP kasayi acar"
+    - "&eSag tikla!"
+  itemsadder: "vip_key"
+  nexo: ""
+  oraxen: ""
+
+hologram:
+  enabled: true
+  lines:
+    - "&d&l%crate%"
+    - "&7Acmak icin tikla"
+    - "&eAnahtar: %keys%"
+
+preview-menu:
+  title: "&dVIP Kasa - Oduller"
+  size: 45
+  filler-material: "PURPLE_STAINED_GLASS_PANE"
+
+rewards:
+  vip_set:
+    display-name: "&dVIP Seti"
+    chance: 2.0
+    material: "DIAMOND_CHESTPLATE"
+    amount: 1
+    itemsadder: "vip_chestplate"
+    nexo: ""
+    oraxen: ""
+    lore:
+      - "&7Efsane set!"
+    broadcast: true
+  para:
+    display-name: "&e10.000 Para"
+    chance: 15.0
+    material: "GOLD_INGOT"
+    amount: 10
+    commands:
+      - "eco give %player% 10000"
+  elmas_blok:
+    display-name: "&bElmas Blogu"
+    chance: 8.0
+    material: "DIAMOND_BLOCK"
+    amount: 2
+  totem:
+    display-name: "&6Oluimsizlik Totemi"
+    chance: 5.0
+    material: "TOTEM_OF_UNDYING"
+    amount: 1
+  netherite:
+    display-name: "&8Netherite Kulce"
+    chance: 10.0
+    material: "NETHERITE_INGOT"
+    amount: 3
+  zümrüt:
+    display-name: "&aZumrut"
+    chance: 20.0
+    material: "EMERALD"
+    amount: 16
+  demir:
+    display-name: "&fDemir"
+    chance: 40.0
+    material: "IRON_BLOCK"
+    amount: 4

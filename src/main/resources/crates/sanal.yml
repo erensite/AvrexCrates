@@ -1,0 +1,53 @@
+# ============================================================
+#  SANAL KASA  (anahtar fiziksel degil, sayi olarak saklanir)
+#  /anahtar ver <oyuncu> sanal 5  -> oyuncuya 5 sanal anahtar
+# ============================================================
+
+id: "sanal"
+display-name: "&b&lSanal Kasa"
+enabled: true
+block-material: "BARREL"
+animation: "secilebilir"
+permission: ""
+money-cost: 0.0
+cooldown-seconds: 0
+required-keys: 1
+
+key:
+  type: "sanal"
+  display-name: "&bSanal Anahtar"
+  material: "TRIPWIRE_HOOK"
+  lore:
+    - "&7Sanal kasayi acar (fiziksel degil)"
+  itemsadder: ""
+  nexo: ""
+  oraxen: ""
+
+hologram:
+  enabled: true
+  lines:
+    - "&b&l%crate%"
+    - "&7Acmak icin tikla"
+    - "&eAnahtar: %keys%"
+
+preview-menu:
+  title: "&bSanal Kasa - Oduller"
+  size: 45
+  filler-material: "BLUE_STAINED_GLASS_PANE"
+
+rewards:
+  elmas:
+    display-name: "&bElmas"
+    chance: 10.0
+    material: "DIAMOND"
+    amount: 3
+  altin:
+    display-name: "&eAltin"
+    chance: 30.0
+    material: "GOLD_INGOT"
+    amount: 12
+  demir:
+    display-name: "&fDemir"
+    chance: 60.0
+    material: "IRON_INGOT"
+    amount: 24

@@ -1,0 +1,96 @@
+# ============================================================
+#  AvrexCrates v1.0.0 - Paper 1.21.1 / 1.21.11 uyumlu
+#  Kasa bloklari, anahtarlar, animasyonlar, hologramlar
+# ============================================================
+
+# ------------------------------------------------------------
+#  GENEL
+# ------------------------------------------------------------
+plugin-prefix: "&8[&aKasa&8] "
+
+# Kasalar plugins/AvrexCrates/crates/ klasorundeki her .yml dosyasidir.
+# Yeni kasa eklemek icin oraya yeni dosya kopyala (ornekler hazir gelir).
+
+# ------------------------------------------------------------
+#  SESLER (Bukkit Sound isimleri, ornek: ENTITY_PLAYER_LEVELUP)
+# ------------------------------------------------------------
+sounds:
+  open-start: ENTITY_ENDER_CHEST_OPEN
+  spinning: ENTITY_EXPERIENCE_ORB_PICKUP
+  tick: BLOCK_NOTE_BLOCK_HAT
+  win: ENTITY_PLAYER_LEVELUP
+  win-rare: ENTITY_ENDER_DRAGON_GROWL
+  no-key: ENTITY_VILLAGER_NO
+  click: UI_BUTTON_CLICK
+  error: ENTITY_VILLAGER_NO
+
+# ------------------------------------------------------------
+#  MESAJLAR  (%crate%, %player%, %amount%, %reward% kullanilabilir)
+# ------------------------------------------------------------
+messages:
+  no-permission: "&cBunu yapmaya yetkin yok!"
+  only-players: "&cBu komutu sadece oyuncular kullanabilir."
+  crate-not-found: "&cKasa bulunamadi: &f%crate%"
+  crate-disabled: "&cBu kasa su an kapali!"
+  no-key: "&cBu kasayi acmak icin anahtarin yok! &7Gerekli: &e%amount% x %key%"
+  need-money: "&cPara yetersiz! Gerekli: &e%amount%"
+  opening: "&a%crate% &7aciliyor..."
+  won: "&aTebrikler! &f%reward% &7kazandin!"
+  won-broadcast: "&e%player% &7, &a%crate% &7kasasindan &f%reward% &7kazandi!"
+  key-given: "&a%amount% adet &f%key% &7verildi: &e%player%"
+  key-taken: "&c%amount% adet &f%key% &7alindi: &e%player%"
+  key-set: "&a%player% &7anahtar sayisi &f%amount% &7olarak ayarlandi."
+  key-info: "&e%player% &7anahtarlari: &f%keys%"
+  key-all-given: "&aTum oyunculara &f%amount% adet %key% &7verildi!"
+  keys-reset: "&a%player% &7tum anahtarlari sifirlandi."
+  crate-placed: "&aKasa yerlestirildi: &f%crate%"
+  crate-removed: "&cKasa kaldirildi: &f%crate%"
+  crate-created: "&aKasa olusturuldu: &f%crate% &7(dosya: crates/%crate%.yml)"
+  crate-deleted: "&cKasa silindi: &f%crate%"
+  reloaded: "&aAvrexCrates yeniden yuklendi! &7(%count% kasa)"
+  cooldown: "&cCok hizli aciyorsun! &7Bekle: &e%seconds%sn"
+  already-opening: "&cZaten bir kasa aciyorsun, bekle!"
+  inventory-full: "&cEnvanterin dolu! Esyalar yere dustu."
+  must-hold-key: "&cElinde bu kasanin anahtari olmali!"
+
+# ------------------------------------------------------------
+#  HOLOGRAM (kasa blogunun ustunde gorunur)
+# ------------------------------------------------------------
+hologram:
+  enabled: true
+  lines:
+    - "&a&l%crate%"
+    - "&7Acmak icin tikla"
+    - "&eAnahtar: %keys%"
+
+# ------------------------------------------------------------
+#  ANIMASYON
+# ------------------------------------------------------------
+animation:
+  # secilebilir | hizli-donme | yavas-donme | tek-atama
+  default-type: "hizli-donme"
+  # Hizli donme animasyonunda kac adim donulsun?
+  spin-steps: 30
+  # Her adim kac tick? (20 tick = 1 saniye)
+  spin-delay-ticks: 3
+  # Kazanilan odul kac saniye gosterilsin?
+  reward-display-seconds: 3
+
+# ------------------------------------------------------------
+#  ANAHTAR
+# ------------------------------------------------------------
+keys:
+  # true = anahtar fiziksel esya, false = sanal (sadece sayi)
+  physical-by-default: true
+  # Sanal anahtarlar data.yml'de saklanir
+  allow-virtual: true
+  # Fiziksel anahtar kasaya tiklayinca otomatik tuketilir
+
+# ------------------------------------------------------------
+#  ODUL DAGITIMI
+# ------------------------------------------------------------
+rewards:
+  # Odul verilmeden once envanter doluysa esyalar yere duser
+  drop-if-full: true
+  # Nadir odullerde (sans <= broadcast-threshold) duyuru atilir
+  broadcast-threshold: 5.0

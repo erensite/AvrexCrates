@@ -1,0 +1,94 @@
+# ============================================================
+#  STANDART KASA
+#  Bu dosya plugins/AvrexCrates/crates/standart.yml olarak kopyalanir.
+#  Icerigi istedigin gibi degistir.
+# ============================================================
+
+# Kasa kimligi (dosya adiyla ayni olmali)
+id: "standart"
+display-name: "&a&lStandart Kasa"
+enabled: true
+
+# Kasayi yerlestiren blok (Material adi)
+# Ornekler: CHEST, TRAPPED_CHEST, ENDER_CHEST, BARREL, SHULKER_BOX, END_PORTAL_FRAME
+block-material: "CHEST"
+
+# Acma animasyonu: secilebilir | hizli-donme | yavas-donme | tek-atama
+animation: "hizli-donme"
+
+# Kasayi acmak icin gerekli seyler (birden fazlasi da yazilabilir)
+permission: ""
+money-cost: 0.0
+cooldown-seconds: 0
+required-keys: 1
+
+# ------------------------------------------------------------
+#  ANAHTAR
+# ------------------------------------------------------------
+key:
+  # fiziksel: gercek esya | sanal: sadece sayi
+  type: "fiziksel"
+  display-name: "&aStandart Anahtar"
+  material: "TRIPWIRE_HOOK"
+  lore:
+    - "&7Standart kasayi acar"
+    - "&eSag tikla!"
+  # ItemsAdder / Nexo / Oraxen ile ozel esya:
+  # itemsadder: "ozel_anahtar_id"
+  # nexo: "anahtar_id"
+  # oraxen: "anahtar_id"
+  itemsadder: ""
+  nexo: ""
+  oraxen: ""
+
+# ------------------------------------------------------------
+#  HOLOGRAM
+# ------------------------------------------------------------
+hologram:
+  enabled: true
+  lines:
+    - "&a&l%crate%"
+    - "&7Acmak icin tikla"
+    - "&eAnahtar: %keys%"
+
+# ------------------------------------------------------------
+#  ONIZLEME MENUSU (odulleri gosteren menu)
+# ------------------------------------------------------------
+preview-menu:
+  title: "&aStandart Kasa - Oduller"
+  size: 45
+  filler-material: "GRAY_STAINED_GLASS_PANE"
+
+# ------------------------------------------------------------
+#  ODULLER
+#  Her odul: id, display-name, chance (sans, yuzde olarak),
+#  material VEYA itemsadder/nexo/oraxen, amount, lore, commands, broadcast
+# ------------------------------------------------------------
+rewards:
+  elmas:
+    display-name: "&bElmas"
+    chance: 5.0
+    material: "DIAMOND"
+    amount: 5
+    lore:
+      - "&7Cok nadir!"
+  demir:
+    display-name: "&fDemir Kulce"
+    chance: 30.0
+    material: "IRON_INGOT"
+    amount: 16
+  altin:
+    display-name: "&eAltin Kulce"
+    chance: 20.0
+    material: "GOLD_INGOT"
+    amount: 8
+  xp:
+    display-name: "&aTecrube"
+    chance: 25.0
+    material: "EXPERIENCE_BOTTLE"
+    amount: 16
+  ekmek:
+    display-name: "&6Ekmek"
+    chance: 20.0
+    material: "BREAD"
+    amount: 32

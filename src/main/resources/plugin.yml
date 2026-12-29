@@ -1,0 +1,56 @@
+name: AvrexCrates
+version: '1.0.0'
+main: com.avrex.crates.AvrexCrates
+api-version: '1.21'
+author: AvrexCrates
+description: Paper 1.21.1 - 1.21.11 uyumlu profesyonel kasa plugin'i (animasyon, hologram, anahtar, ItemsAdder destegi, menuler)
+softdepend: [Vault, PlaceholderAPI, ItemsAdder, Nexo, Oraxen, ModelEngine]
+
+commands:
+  kasa:
+    description: Kasa komutlari (menu, ac, onizleme)
+    usage: /kasa [menu|ac|onizleme] [kasa]
+    aliases: [crates, crate]
+  kasamenu:
+    description: Kasa listesi menusunu acar
+    usage: /kasamenu
+    aliases: [klist]
+  anahtar:
+    description: Anahtar komutlari
+    usage: /anahtar [ver|al|bak|tumunever] [oyuncu] [kasa] [miktar]
+    aliases: [key, keys]
+  kasadm:
+    description: Admin komutlari (olustur, sil, yerlestir, reload vb.)
+    usage: /kasadm <altkomut> ...
+    aliases: [crateadmin, cadm]
+
+permissions:
+  avrexcrates.use:
+    default: true
+    description: Kasalari kullanabilir
+  avrexcrates.open:
+    default: true
+  avrexcrates.preview:
+    default: true
+  avrexcrates.key.give:
+    default: op
+  avrexcrates.key.take:
+    default: op
+  avrexcrates.key.reset:
+    default: op
+  avrexcrates.admin:
+    default: op
+    description: Tum yonetim yetkileri
+  avrexcrates.*:
+    default: op
+    children:
+      avrexcrates.use: true
+      avrexcrates.open: true
+      avrexcrates.preview: true
+      avrexcrates.key.give: true
+      avrexcrates.key.take: true
+      avrexcrates.key.reset: true
+      avrexcrates.admin: true
+  avrexcrates.crate.*:
+    default: false
+    description: Belirli bir kasayi acma yetkisi (ornek: avrexcrates.crate.vip)
