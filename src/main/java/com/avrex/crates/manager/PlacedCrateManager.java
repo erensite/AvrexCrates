@@ -1,35 +1,25 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  org.bukkit.Bukkit
- *  org.bukkit.Location
- *  org.bukkit.World
- *  org.bukkit.configuration.ConfigurationSection
- *  org.bukkit.configuration.file.YamlConfiguration
- *  org.bukkit.plugin.Plugin
- */
 package com.avrex.crates.manager;
 
 import com.avrex.crates.AvrexCrates;
-import java.io.File;
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 import org.bukkit.Bukkit;
 import org.bukkit.Location;
-import org.bukkit.World;
-import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.plugin.Plugin;
 
+import java.io.File;
+import java.io.IOException;
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+
+/**
+ * Yerlestirilmis kasa bloklari: location -> crateId
+ * placed.yml'de saklanir, sunucu yeniden baslasa bile korunur.
+ */
 public class PlacedCrateManager {
+
     private final AvrexCrates plugin;
     private final File file;
-    private final Map<String, String> placed = new ConcurrentHashMap<String, String>();
+    private final Map<String, String> placed = new ConcurrentHashMap<>(); // "world;x;y;z" -> crateId
 
     public PlacedCrateManager(AvrexCrates plugin) {
         this.plugin = plugin;
@@ -42,93 +32,79 @@ public class PlacedCrateManager {
 
     public static Location parseKey(String key) {
         String[] p = key.split(";");
-        if (p.length < 4) {
-            return null;
-        }
-        World world = Bukkit.getWorld((String)p[0]);
-        if (world == null) {
-            return null;
-        }
+        if (p.length < 4) return null;
+        org.bukkit.World world = Bukkit.getWorld(p[0]);
+        if (world == null) return null;
         try {
-            return new Location(world, (double)Integer.parseInt(p[1]), (double)Integer.parseInt(p[2]), (double)Integer.parseInt(p[3]));
-        }
-        catch (NumberFormatException e) {
+            return new Location(world, Integer.parseInt(p[1]), Integer.parseInt(p[2]), Integer.parseInt(p[3]));
+        } catch (NumberFormatException e) {
             return null;
         }
     }
 
     public void load() {
-        this.placed.clear();
-        if (!this.file.exists()) {
-            return;
-        }
-        YamlConfiguration cfg = YamlConfiguration.loadConfiguration((File)this.file);
-        ConfigurationSection section = cfg.getConfigurationSection("crates");
-        if (section == null) {
-            return;
-        }
+        placed.clear();
+        if (!file.exists()) return;
+        FileConfiguration cfg = YamlConfiguration.loadConfiguration(file);
+        var section = cfg.getConfigurationSection("crates");
+        if (section == null) return;
         for (String key : section.getKeys(false)) {
             String crateId = section.getString(key);
-            if (crateId == null) continue;
-            this.placed.put(key, crateId);
+            if (crateId != null) placed.put(key, crateId);
         }
-        this.plugin.getLogger().info(this.placed.size() + " yerlestirilmis kasa yuklendi.");
+        plugin.getLogger().info(placed.size() + " yerlestirilmis kasa yuklendi.");
     }
 
     public synchronized void save() {
         try {
-            if (!this.file.getParentFile().exists()) {
-                this.file.getParentFile().mkdirs();
+            if (!file.getParentFile().exists()) file.getParentFile().mkdirs();
+            FileConfiguration cfg = new YamlConfiguration();
+            for (Map.Entry<String, String> e : placed.entrySet()) {
+                cfg.set("crates." + e.getKey(), e.getValue());
             }
-            YamlConfiguration cfg = new YamlConfiguration();
-            for (Map.Entry<String, String> e : this.placed.entrySet()) {
-                cfg.set("crates." + e.getKey(), (Object)e.getValue());
-            }
-            cfg.save(this.file);
-        }
-        catch (IOException e) {
-            this.plugin.getLogger().warning("placed.yml kaydedilemedi: " + e.getMessage());
+            cfg.save(file);
+        } catch (IOException e) {
+            plugin.getLogger().warning("placed.yml kaydedilemedi: " + e.getMessage());
         }
     }
 
     public void saveAsync() {
-        Bukkit.getScheduler().runTaskAsynchronously((Plugin)this.plugin, this::save);
+        Bukkit.getScheduler().runTaskAsynchronously(plugin, this::save);
     }
 
     public void place(Location loc, String crateId) {
-        this.placed.put(PlacedCrateManager.keyOf(loc), crateId);
-        this.saveAsync();
+        placed.put(keyOf(loc), crateId);
+        saveAsync();
     }
 
     public void remove(Location loc) {
-        this.placed.remove(PlacedCrateManager.keyOf(loc));
-        this.saveAsync();
+        placed.remove(keyOf(loc));
+        saveAsync();
     }
 
     public String getCrateIdAt(Location loc) {
-        return this.placed.get(PlacedCrateManager.keyOf(loc));
+        return placed.get(keyOf(loc));
     }
 
     public boolean isCrateBlock(Location loc) {
-        return this.placed.containsKey(PlacedCrateManager.keyOf(loc));
+        return placed.containsKey(keyOf(loc));
     }
 
     public Map<String, String> getAll() {
-        return new HashMap<String, String>(this.placed);
+        return new HashMap<>(placed);
     }
 
-    public int count() {
-        return this.placed.size();
-    }
+    public int count() { return placed.size(); }
 
+    /** Belirli kasanin tum konumlarini dondurur. */
     public List<Location> getLocationsOf(String crateId) {
-        ArrayList<Location> list = new ArrayList<Location>();
-        for (Map.Entry<String, String> e : this.placed.entrySet()) {
-            Location loc;
-            if (!e.getValue().equalsIgnoreCase(crateId) || (loc = PlacedCrateManager.parseKey(e.getKey())) == null) continue;
-            list.add(loc);
+        List<Location> list = new ArrayList<>();
+        for (Map.Entry<String, String> e : placed.entrySet()) {
+            if (e.getValue().equalsIgnoreCase(crateId)) {
+                Location loc = parseKey(e.getKey());
+                if (loc != null) list.add(loc);
+            }
         }
         return list;
     }
 }
-
